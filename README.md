@@ -59,7 +59,7 @@ dotnet build -c Release -p:GameDir="$PWD/refs/game" -p:OutputPath="$PWD/build/"
 <summary>Making a release</summary>
 
 1. Set `<Version>` in `CostPerItem.csproj` and add the changes to `CHANGELOG.md`.
-2. Publish a GitHub release with the tag `v<version>`, for example `v1.0.0`. Leave the description empty to have it filled with the `CHANGELOG.md` lines for that version.
+2. Publish a GitHub release with the tag `v<version>`, for example `v1.0.0`. Leave the title and description empty: the title becomes the tag, and the description is filled with the `CHANGELOG.md` lines for that version.
 
 The Build workflow then builds the mod and attaches `CostPerItem-<version>.zip` to the release. It stops with an error if the tag and `<Version>` don't match.
 

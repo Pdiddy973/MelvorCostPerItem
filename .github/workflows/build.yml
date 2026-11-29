@@ -89,6 +89,14 @@ jobs:
             echo "CHANGELOG_END"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Release title from tag
+        if: github.event_name == 'release' && github.event.release.name == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Names an untitled release after its tag, instead of the latest commit message.
+          gh release edit "${{ github.event.release.tag_name }}" --title "${{ github.event.release.tag_name }}"
+
       - name: Release notes from changelog
         if: github.event_name == 'release' && github.event.release.body == ''
         env:
