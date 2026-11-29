@@ -16,7 +16,7 @@ namespace CostPerItem;
 /// <summary>
 /// Adds "Per Silver Bar: 39 XP · 96 gold" under the Input table of the item creation skills, one line per input
 /// item: the XP and the sale value of one creation, divided by how many of that item one creation uses.
-/// A last line gives the time one creation takes.
+/// A last line gives the time one creation takes when it takes more than one action.
 /// </summary>
 public class CostPerItemMod : IMod
 {
@@ -125,8 +125,9 @@ public class CostPerItemMod : IMod
             if (text.Length > 0) text.Append('\n');
             text.Append(s_line.Format(used.Item.DisplayName.GetPluralText(1), xp / used.Quantity, value / used.Quantity));
         }
-        double seconds = stats.Interval.Value / 1000.0 * Steps(stats);
-        if (text.Length > 0 && seconds > 0) text.Append('\n').Append(s_time.Format(Time(seconds)));
+        int steps = Steps(stats);
+        double seconds = stats.Interval.Value / 1000.0 * steps;
+        if (text.Length > 0 && steps > 1 && seconds > 0) text.Append('\n').Append(s_time.Format(Time(seconds)));
         return text.ToString();
     }
 
