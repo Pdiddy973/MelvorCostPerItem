@@ -28,7 +28,7 @@ public class CostPerItemMod : IMod
     static readonly LocalizedString s_seconds = new("{0:0.##}s");
     static readonly LocalizedString s_minutes = new("{0}m {1}s");
     static readonly LocalizedString s_hours = new("{0}h {1}m");
-    static readonly Dictionary<Type, PropertyInfo?> s_steps = new();
+    static readonly Dictionary<Type, (PropertyInfo? Steps, bool Stages)> s_actions = new();
 
     ModContext _ctx = null!;
     int _frame;
@@ -125,9 +125,9 @@ public class CostPerItemMod : IMod
             if (text.Length > 0) text.Append('\n');
             text.Append(s_line.Format(used.Item.DisplayName.GetPluralText(1), xp / used.Quantity, value / used.Quantity));
         }
-        int steps = Steps(stats);
+        var (steps, multiple) = Actions(stats);
         double seconds = stats.Interval.Value / 1000.0 * steps;
-        if (text.Length > 0 && steps > 1 && seconds > 0) text.Append('\n').Append(s_time.Format(Time(seconds)));
+        if (text.Length > 0 && multiple && seconds > 0) text.Append('\n').Append(s_time.Format(Time(seconds)));
         return text.ToString();
     }
 
@@ -147,19 +147,22 @@ public class CostPerItemMod : IMod
     }
 
     /// <summary>
-    /// How many actions one creation takes: Smithing, Crafting and the other artisan skills hit a recipe
-    /// several times (the hammer number in the panel); Cooking and Herblore take one.
+    /// How many actions one creation takes and whether that is more than one: Smithing, Crafting and the
+    /// other artisan skills hit a recipe several times (the hammer number in the panel), and Herblore goes
+    /// through preparing, heating, stirring and bottling, whose times its Interval already adds up.
     /// </summary>
-    static int Steps(ICraftingActionStats stats)
+    static (int Steps, bool Multiple) Actions(ICraftingActionStats stats)
     {
         Type type = stats.GetType();
-        if (!s_steps.TryGetValue(type, out PropertyInfo? steps))
+        if (!s_actions.TryGetValue(type, out var known))
         {
-            steps = type.GetProperty("Steps", BindingFlags.Instance | BindingFlags.Public);
+            PropertyInfo? steps = type.GetProperty("Steps", BindingFlags.Instance | BindingFlags.Public);
             if (steps != null && !typeof(ValueStatNode<int>).IsAssignableFrom(steps.PropertyType)) steps = null;
-            s_steps[type] = steps;
+            bool stages = type.GetProperty("BottlingInterval", BindingFlags.Instance | BindingFlags.Public) != null;
+            s_actions[type] = known = (steps, stages);
         }
-        return steps?.GetValue(stats) is ValueStatNode<int> node ? Math.Max(1, node.Value) : 1;
+        int count = known.Steps?.GetValue(stats) is ValueStatNode<int> node ? Math.Max(1, node.Value) : 1;
+        return (count, count > 1 || known.Stages);
     }
 
     static string Time(double seconds)
