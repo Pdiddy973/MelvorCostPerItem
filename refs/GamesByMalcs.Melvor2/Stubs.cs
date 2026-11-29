@@ -26,14 +26,8 @@ namespace GamesByMalcs.Melvor2.Data
 
 namespace GamesByMalcs.Melvor2.Data.Currencies
 {
-    public class Currency : NamespacedObject
-    {
-        public Localization.LocalizedString DisplayNameShort => throw null!;
-    }
-
     public class CurrencyQuantity
     {
-        public Currency Currency => throw null!;
         public long Quantity => throw null!;
     }
 }

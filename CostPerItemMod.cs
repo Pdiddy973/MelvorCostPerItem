@@ -13,7 +13,7 @@ using MelvorModLoader;
 namespace CostPerItem;
 
 /// <summary>
-/// Adds "Per Silver Bar: 39 XP · 96 GP" under the Input table of the item creation skills, one line per input
+/// Adds "Per Silver Bar: 39 XP · 96 gold" under the Input table of the item creation skills, one line per input
 /// item: the XP and the sale value of one creation, divided by how many of that item one creation uses.
 /// </summary>
 public class CostPerItemMod : IMod
@@ -21,7 +21,7 @@ public class CostPerItemMod : IMod
     const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
     const string LineName = "CostPerItemLine";
 
-    static readonly LocalizedString s_line = new("Per {0}: {1:#,0.#} XP · {2:#,0.#} {3}");
+    static readonly LocalizedString s_line = new("Per {0}: {1:#,0.#} XP · {2:#,0.#} gold");
 
     ModContext _ctx = null!;
     int _frame;
@@ -109,33 +109,31 @@ public class CostPerItemMod : IMod
         if (stats == null) return "";
 
         double xp = stats.Experience.XpToAdd.Value;
-        var (value, currency) = Value(stats);
+        double value = Value(stats);
         var text = new StringBuilder();
         foreach (var cost in stats.ItemCost.Values)
         {
             ItemQuantity used = cost.Value;
             if (used.Quantity <= 0) continue;
             if (text.Length > 0) text.Append('\n');
-            text.Append(s_line.Format(used.Item.DisplayName.GetPluralText(1), xp / used.Quantity, value / used.Quantity, currency));
+            text.Append(s_line.Format(used.Item.DisplayName.GetPluralText(1), xp / used.Quantity, value / used.Quantity));
         }
         return text.ToString();
     }
 
     /// <summary>
-    /// The sale value of what one creation makes, with each possible product weighed by its chance,
-    /// and the short name of the currency it sells for.
+    /// The sale value of what one creation makes, with each possible product weighed by its chance.
     /// </summary>
-    static (double Value, string Currency) Value(ICraftingActionStats stats)
+    static double Value(ICraftingActionStats stats)
     {
         var products = stats.Products?.Values.Select(p => (Product: (ItemQuantity)p.Value, p.Value.Chance)).ToList()
             ?? new List<(ItemQuantity Product, double Chance)>();
         if (products.Count == 0 && stats.Product?.Value is { } single) products.Add((single, 1));
-        if (products.Count == 0) return (0, "");
+        if (products.Count == 0) return 0;
 
         double chances = products.Sum(p => p.Chance);
         double value = products.Sum(p => p.Product.Item.SellsFor.Quantity * (double)p.Product.Quantity * p.Chance);
-        if (chances > 0) value /= chances;
-        return (value, products[0].Product.Item.SellsFor.Currency.DisplayNameShort.Format());
+        return chances > 0 ? value / chances : value;
     }
 
     void Once(string message)

@@ -1,6 +1,6 @@
 # Cost per Item
 
-A mod for Melvor Idle 2 that shows what each input item is worth. Under the Input table of Smithing, Crafting, Fletching, Runecrafting, Beastcrafting, Cooking and Herblore it adds one line per input, for example "Per Runite Bar: 65 XP · 167 GP" for a Rune Platebody, which takes 5 bars for 325 XP and sells for 835 GP.
+A mod for Melvor Idle 2 that shows what each input item is worth. Under the Input table of Smithing, Crafting, Fletching, Runecrafting, Beastcrafting, Cooking and Herblore it adds one line per input, for example "Per Runite Bar: 65 XP · 167 gold" for a Rune Platebody, which takes 5 bars for 325 XP and sells for 835 gold.
 
 Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
 
