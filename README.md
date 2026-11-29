@@ -23,7 +23,9 @@ For each input item the mod takes the XP one creation gives and the sale value o
 - The sale value counts every item one creation makes (a set of arrows, for example). When a recipe can make different products by chance, such as perfect cooks, each counts by its chance.
 - Coin and other currency costs get no line. Preservation, doubling and failed cooks are left out, so the numbers are for one successful creation.
 
-The line updates when you pick another recipe or your bonuses change.
+When a creation takes more than one action, a last line gives its time, for example "Craft time: 20s" for a Rune Platebody (10 hammer steps of 2 seconds). In Herblore it is the preparing, heating, stirring and bottling times added up the way the game counts them. Crafts of one action, such as Cooking, get no time line, since the panel already shows it. Skipped steps are left out.
+
+The lines update when you pick another recipe or your bonuses change.
 
 </details>
 

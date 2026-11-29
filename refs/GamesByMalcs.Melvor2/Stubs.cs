@@ -88,6 +88,7 @@ namespace GamesByMalcs.Melvor2.Components.CraftingAction
         ValuesStatNode<ItemQuantity> ItemCost { get; }
         ValueStatNode<ItemQuantity>? Product { get; }
         ValuesStatNode<ItemQuantityChance>? Products { get; }
+        ValueStatNode<double> Interval { get; }
     }
 
     public interface IActiveCraftingRecipe

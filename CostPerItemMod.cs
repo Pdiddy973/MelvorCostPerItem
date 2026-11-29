@@ -7,6 +7,7 @@ using GamesByMalcs.Melvor2.Components.CraftingAction;
 using GamesByMalcs.Melvor2.Data.Items;
 using GamesByMalcs.Melvor2.InfoTables;
 using GamesByMalcs.Melvor2.Localization;
+using GamesByMalcs.Melvor2.Stats.Nodes;
 using Godot;
 using MelvorModLoader;
 
@@ -15,6 +16,7 @@ namespace CostPerItem;
 /// <summary>
 /// Adds "Per Silver Bar: 39 XP · 96 gold" under the Input table of the item creation skills, one line per input
 /// item: the XP and the sale value of one creation, divided by how many of that item one creation uses.
+/// A last line gives the time one creation takes when it takes more than one action.
 /// </summary>
 public class CostPerItemMod : IMod
 {
@@ -22,6 +24,11 @@ public class CostPerItemMod : IMod
     const string LineName = "CostPerItemLine";
 
     static readonly LocalizedString s_line = new("Per {0}: {1:#,0.#} XP · {2:#,0.#} gold");
+    static readonly LocalizedString s_time = new("Craft time: {0}");
+    static readonly LocalizedString s_seconds = new("{0:0.##}s");
+    static readonly LocalizedString s_minutes = new("{0}m {1}s");
+    static readonly LocalizedString s_hours = new("{0}h {1}m");
+    static readonly Dictionary<Type, (PropertyInfo? Steps, bool Stages)> s_actions = new();
 
     ModContext _ctx = null!;
     int _frame;
@@ -118,6 +125,9 @@ public class CostPerItemMod : IMod
             if (text.Length > 0) text.Append('\n');
             text.Append(s_line.Format(used.Item.DisplayName.GetPluralText(1), xp / used.Quantity, value / used.Quantity));
         }
+        var (steps, multiple) = Actions(stats);
+        double seconds = stats.Interval.Value / 1000.0 * steps;
+        if (text.Length > 0 && multiple && seconds > 0) text.Append('\n').Append(s_time.Format(Time(seconds)));
         return text.ToString();
     }
 
@@ -134,6 +144,33 @@ public class CostPerItemMod : IMod
         double chances = products.Sum(p => p.Chance);
         double value = products.Sum(p => p.Product.Item.SellsFor.Quantity * (double)p.Product.Quantity * p.Chance);
         return chances > 0 ? value / chances : value;
+    }
+
+    /// <summary>
+    /// How many actions one creation takes and whether that is more than one: Smithing, Crafting and the
+    /// other artisan skills hit a recipe several times (the hammer number in the panel), and Herblore goes
+    /// through preparing, heating, stirring and bottling, whose times its Interval already adds up.
+    /// </summary>
+    static (int Steps, bool Multiple) Actions(ICraftingActionStats stats)
+    {
+        Type type = stats.GetType();
+        if (!s_actions.TryGetValue(type, out var known))
+        {
+            PropertyInfo? steps = type.GetProperty("Steps", BindingFlags.Instance | BindingFlags.Public);
+            if (steps != null && !typeof(ValueStatNode<int>).IsAssignableFrom(steps.PropertyType)) steps = null;
+            bool stages = type.GetProperty("BottlingInterval", BindingFlags.Instance | BindingFlags.Public) != null;
+            s_actions[type] = known = (steps, stages);
+        }
+        int count = known.Steps?.GetValue(stats) is ValueStatNode<int> node ? Math.Max(1, node.Value) : 1;
+        return (count, count > 1 || known.Stages);
+    }
+
+    static string Time(double seconds)
+    {
+        if (seconds < 60) return s_seconds.Format(seconds);
+        long whole = (long)Math.Round(seconds);
+        if (whole < 3600) return s_minutes.Format(whole / 60, whole % 60);
+        return s_hours.Format(whole / 3600, whole / 60 % 60);
     }
 
     void Once(string message)

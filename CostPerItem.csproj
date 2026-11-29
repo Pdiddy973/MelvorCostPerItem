@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>CostPerItem</AssemblyName>
     <RootNamespace>CostPerItem</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Product>Melvor Idle 2 Cost per Item</Product>
     <AssemblyTitle>Cost per Item</AssemblyTitle>
     <Description>Shows the XP and gold each input item is worth under the Input table in Smithing, Crafting, Fletching, Runecrafting, Beastcrafting, Cooking and Herblore (requires Melvor Mod Loader).</Description>
