@@ -9,7 +9,7 @@ Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader)
 ## Install
 
 1. Install Melvor Mod Loader.
-2. Download `CostPerItem-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorCostPerItem/releases).
+2. Download `CostPerItem-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorCostPerItem/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/79).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\CostPerItem\CostPerItem.dll`.
 
 To uninstall, delete `mods\CostPerItem`.
