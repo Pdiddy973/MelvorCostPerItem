@@ -24,6 +24,9 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Check translations
+        run: python3 .github/check-lang.py
+
       - name: Build stand-in game folder
         run: bash refs/build-refs.sh
 
@@ -48,12 +51,14 @@ jobs:
 
       - name: Make zip
         run: |
-          mkdir -p stage/mods/CostPerItem dist
+          mkdir -p stage/mods/CostPerItem/lang dist
           cp build/CostPerItem.dll README.txt stage/mods/CostPerItem/
+          cp lang/*.json stage/mods/CostPerItem/lang/
           zip_name="CostPerItem-${{ steps.version.outputs.version }}.zip"
-          (cd stage && zip -X "../dist/$zip_name" mods/CostPerItem/CostPerItem.dll mods/CostPerItem/README.txt)
+          files="$(cd stage && find mods -type f | sort)"
+          (cd stage && printf '%s\n' "$files" | zip -X "../dist/$zip_name" -@)
           entries="$(unzip -Z1 "dist/$zip_name" | sort | tr '\n' ' ')"
-          expected="$(printf '%s\n' mods/CostPerItem/CostPerItem.dll mods/CostPerItem/README.txt | sort | tr '\n' ' ')"
+          expected="$( (printf '%s\n' mods/CostPerItem/CostPerItem.dll mods/CostPerItem/README.txt; for f in lang/*.json; do echo "mods/CostPerItem/$f"; done) | sort | tr '\n' ' ')"
           if [ "$entries" != "$expected" ]; then
             echo "::error::The zip holds something unexpected: $entries"
             exit 1

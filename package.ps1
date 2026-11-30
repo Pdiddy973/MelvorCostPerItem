@@ -1,6 +1,7 @@
 # Builds a clean Release and writes dist\CostPerItem-<version>.zip with the game folder's layout:
 #   mods/CostPerItem/CostPerItem.dll
 #   mods/CostPerItem/README.txt
+#   mods/CostPerItem/lang/*.json
 # The zip is opened again afterwards and the script fails if it holds anything else.
 #   powershell -File package.ps1 [-GameDir "D:\SteamLibrary\steamapps\common\Melvor Idle 2"]
 param([string]$GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Melvor Idle 2')
@@ -26,6 +27,9 @@ if (Test-Path $zip) { Remove-Item $zip }
 $files = [ordered]@{
     'mods/CostPerItem/CostPerItem.dll' = (Join-Path $build 'CostPerItem.dll')
     'mods/CostPerItem/README.txt'     = (Join-Path $root 'README.txt')
+}
+foreach ($lang in Get-ChildItem (Join-Path $root 'lang') -Filter '*.json' | Sort-Object Name) {
+    $files["mods/CostPerItem/lang/$($lang.Name)"] = $lang.FullName
 }
 $stream = [IO.File]::Open($zip, [IO.FileMode]::Create)
 $archive = New-Object IO.Compression.ZipArchive($stream, [IO.Compression.ZipArchiveMode]::Create)
