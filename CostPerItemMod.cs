@@ -23,11 +23,11 @@ public class CostPerItemMod : IMod
     const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
     const string LineName = "CostPerItemLine";
 
-    static readonly LocalizedString s_line = new("Per {0}: {1:#,0.#} XP · {2:#,0.#} gold");
-    static readonly LocalizedString s_time = new("Craft time: {0}");
-    static readonly LocalizedString s_seconds = new("{0:0.##}s");
-    static readonly LocalizedString s_minutes = new("{0}m {1}s");
-    static readonly LocalizedString s_hours = new("{0}h {1}m");
+    static readonly LocalizedString s_line = new(Lang.T("Per {0}: {1:#,0.#} XP · {2:#,0.#} gold"));
+    static readonly LocalizedString s_time = new(Lang.T("Craft time: {0}"));
+    static readonly LocalizedString s_seconds = new(Lang.T("{0:0.##}s"));
+    static readonly LocalizedString s_minutes = new(Lang.T("{0}m {1}s"));
+    static readonly LocalizedString s_hours = new(Lang.T("{0}h {1}m"));
     static readonly Dictionary<Type, (PropertyInfo? Steps, bool Stages)> s_actions = new();
 
     ModContext _ctx = null!;

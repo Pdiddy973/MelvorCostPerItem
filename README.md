@@ -30,6 +30,17 @@ The lines update when you pick another recipe or your bonuses change.
 </details>
 
 <details>
+<summary>Translations</summary>
+
+The mod's own texts can be shown in other languages; item and skill names always come from the game. A language is a file in `lang/` next to the mod, named by its code (`de.json`, `pt-BR.json`). The mod uses the game's language when it has a file for it, and English otherwise. To pick another language, put its code in a file `language.txt` next to the mod, for example `mods\CostPerItem\language.txt` holding `de`.
+
+To add or fix a language, copy [`lang/en.json`](lang/en.json) and translate the text on the right of each line, keeping `{0}`, `{1}` and the like. A line you leave out shows in English. Then [open a translation issue](https://github.com/Pdiddy973/MelvorCostPerItem/issues/new?template=translation.yml) with the file, or a pull request that adds it to `lang/`.
+
+For developers: every text shown in the game goes through `Lang.T("...")`. After adding or changing one, run `python3 .github/check-lang.py --update` to rewrite `lang/en.json`. The Build workflow runs the same check without `--update` and fails when a file is out of date or a translation is broken.
+
+</details>
+
+<details>
 <summary>Build from source</summary>
 
 Needs the game, Melvor Mod Loader and the .NET 10 SDK.

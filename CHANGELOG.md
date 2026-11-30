@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 - 2026-11-30
+- The mod's texts can be translated: a language is a file in the lang folder, picked by the game's language or language.txt (see README).
+
 ## 0.2.0 - 2026-11-29
 - A "Craft time" line shows how long one creation takes, for crafts of more than one action: hammer steps times the action time, or the Herblore stages added up.
 
