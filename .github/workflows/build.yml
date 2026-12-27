@@ -122,6 +122,8 @@ jobs:
           filename: dist/${{ env.zip_name }}
           version: ${{ steps.version.outputs.version }}
           display_name: Cost per Item
+          # (the same zip on the GitHub release, as a mirror)
+          description: "Mirror: ${{ github.event.release.html_url }}"
           category: main
           archive_existing_version: true
           update_mod_version: true
