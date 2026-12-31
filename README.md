@@ -1,18 +1,44 @@
 # Cost per Item
 
-A mod for Melvor Idle 2 that shows what each input item is worth. Under the Input table of Smithing, Crafting, Fletching, Runecrafting, Beastcrafting, Cooking and Herblore it adds one line per input, for example "Per Runite Bar: 65 XP · 167 gold" for a Rune Platebody, which takes 5 bars for 325 XP and sells for 835 gold.
-
 ![Cost per Item under the Input table: Per Runite Bar 65.1 XP · 167 gold for a Rune Platebody, and a line for each input of a Basic Wizard Hat and a Silver Topaz Ring](docs/nexus-main.png)
 
-Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
+Shows what each input item is worth in Melvor Idle 2. Under the Input table of a recipe it adds a line for each input, for example "Per Runite Bar: 65 XP · 167 gold" for a Rune Platebody, which takes 5 bars for 325 XP and sells for 835 gold.
+
+## Features
+
+- Works in Smithing, Crafting, Fletching, Runecrafting, Beastcrafting, Cooking and Herblore.
+- Shows the XP with your current bonuses.
+- Counts the sale value of everything one creation makes. Products that depend on chance, such as perfect cooks, count by their chance.
+- Shows the craft time when a creation takes more than one action, for example "Craft time: 20s".
+- Updates when you pick another recipe or your bonuses change.
+
+## Notes
+
+- There is nothing to set up.
+- The numbers are for one successful creation. Preservation, doubling and failed cooks are left out.
+- Skipped steps are left out of the craft time.
+- Coin and other currency costs get no line.
 
 ## Install
 
-1. Install Melvor Mod Loader.
+1. Install [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
 2. Download `CostPerItem-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorCostPerItem/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/79).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\CostPerItem\CostPerItem.dll`.
+4. Start the game.
 
 To uninstall, delete `mods\CostPerItem`.
+
+## Links
+
+- [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/79)
+- [Releases](https://github.com/Pdiddy973/MelvorCostPerItem/releases)
+- [Report a problem](https://github.com/Pdiddy973/MelvorCostPerItem/issues)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## More
 
 <details>
 <summary>How it works</summary>
@@ -73,9 +99,9 @@ The mod reads a few private parts of the game's selected recipe panel. If a game
 
 </details>
 
-## Made with Claude
+## Credits
 
-This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by Pdiddy973.
+Made with the help of Claude, Anthropic's AI assistant. Built on Melvor Mod Loader by falorfrozen.
 
 ## License
 
