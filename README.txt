@@ -1,4 +1,4 @@
-Cost per Item 0.3.0  -  a mod for Melvor Idle 2
+Cost per Item 0.2.1  -  a mod for Melvor Idle 2
 ================================================
 
 Shows what each input item is worth. Under the Input table of Smithing, Crafting, Fletching,
